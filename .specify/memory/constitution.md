@@ -1,50 +1,83 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+
+Version change: N/A → 1.0.0
+Modified principles: N/A (initial constitution)
+Added sections: Core Principles, Engineering Standards, Development Workflow & Quality Gates, Governance
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ reviewed (no changes required)
+  - .specify/templates/spec-template.md ✅ reviewed (no changes required)
+  - .specify/templates/tasks-template.md ✅ reviewed (no changes required)
+Follow-up TODOs:
+  - TODO(RATIFICATION_DATE): Set official ratification date
+-->
+
+# Test Spec Kit Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Code Quality: Simple, Readable, Maintainable
+MUST enforce automated formatting and linting on every commit.
+MUST structure code into small, focused modules with single responsibility.
+MUST remove dead code and unused dependencies as part of PR hygiene.
+MUST require at least one peer review for every non‑trivial change.
+SHOULD prefer clear, straightforward implementations over cleverness.
+SHOULD use static typing where available and practical.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Testing Standards: Reliable and Automated
+MUST include tests with every change touching executable logic.
+MUST maintain >= 80% unit test coverage repository‑wide; critical paths at >= 90%.
+MUST include contract and integration tests for public interfaces and key flows.
+MUST run tests deterministically in CI; flaky tests quarantined and fixed within 24 hours.
+SHOULD practice test‑first for critical paths (red‑green‑refactor encouraged).
+SHOULD use a testing pyramid: unit > integration > e2e.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### User Experience Consistency: One Product, One Language
+MUST use a shared design system/components and consistent naming conventions.
+MUST meet accessibility WCAG 2.1 AA for all user‑facing features.
+MUST provide consistent error/empty/loading states and navigation patterns.
+SHOULD ensure responsive layouts and coherent behavior across supported devices.
+SHOULD follow agreed copy guidelines, tone, and terminology.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Performance Requirements: Fast by Default
+Backend: p95 latency < 200 ms and p99 < 500 ms for primary endpoints under expected load.
+Frontend: 60 fps interactions; initial load Time‑to‑Interactive < 2 s on a 3G‑fast profile.
+Budgets: track size, CPU, memory; regressions > 5% require investigation before merge.
+Observability: MUST define SLIs/SLOs and monitor them in CI/CD and production.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Sustainability: Observability, Versioning, Simplicity
+MUST emit structured logs and key metrics for critical operations.
+MUST follow semantic versioning; document any breaking change with migrations.
+SHOULD keep solutions minimal (YAGNI) and prefer deletion over abstraction when uncertain.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Engineering Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Branching: trunk‑based or short‑lived feature branches; squash merges.
+Code Style: formatter + linter enforced in CI; no warnings on main.
+Dependencies: pin versions; remove unused; review licenses.
+Security: secrets out of repo; dependency and SAST scans in CI; critical vulns block merges.
+Documentation: update READMEs/quickstarts alongside code changes.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow & Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Every PR MUST pass:
+- Lint/format checks
+- Unit + integration tests with coverage thresholds
+- Performance budget checks (where applicable)
+- Accessibility checks (for UI work)
+- Reviewer approval (at least one)
+
+Release process MUST include changelog updates and version bump per governance policy.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes ad‑hoc practices. Amendments require:
+1) proposal PR describing change, rationale, and impact;
+2) approval by code owners or designated leads;
+3) version bump per semantic rules and migration plan where applicable.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
+Compliance: All PRs and reviews verify adherence. Non‑compliant changes cannot merge without explicit, time‑boxed exceptions documented in the plan/tasks.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): initial adoption date to be recorded | **Last Amended**: 2026-01-03
 <!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
